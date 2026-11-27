@@ -128,13 +128,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenModule }) 
           SỞ GIÁO DỤC VÀ ĐÀO TẠO THÀNH PHỐ ĐÀ NẴNG
         </p>
         <h2 className="text-sm sm:text-base font-extrabold tracking-wide text-[#0F2942] uppercase mt-1">
-          TRƯỜNG PHỔ THÔNG DÂN TỘC NỘI TRÚ THPT QUẢNG NAM
+          TRƯỜNG PHỔ THÔNG DÂN TỘC NỘI TRÚ TRUNG HỌC PHỔ THÔNG QUẢNG NAM
         </h2>
-        <div className="mt-4 inline-block">
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1768AA]">
-            EDU SMART
+        <div className="mt-5 inline-flex flex-col items-center">
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-snug py-1 text-[#1768AA]">
+            KHÔNG GIAN TỰ HỌC SỐ
           </h1>
-          <p className="text-xs sm:text-sm font-bold tracking-wide text-[#4C9FE0] mt-2">
+          <span className="w-24 h-1 rounded-full bg-[#4C9FE0] mt-2.5" />
+          <p className="text-xs sm:text-sm font-bold tracking-wider text-[#1768AA]/85 mt-3">
             HỌC TẬP CHỦ ĐỘNG – TƯ DUY ĐỘC LẬP – SỬ DỤNG AI CÓ TRÁCH NHIỆM.
           </p>
         </div>
