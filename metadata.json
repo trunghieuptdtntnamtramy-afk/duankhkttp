@@ -1,0 +1,6 @@
+{
+  "name": "EDU SMART",
+  "description": "Nền tảng hỗ trợ tự học có định hướng bằng AI dành cho học sinh Trường Phổ thông Dân tộc Nội trú THPT Quảng Nam.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,309 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public/academic user profile keyed by Firebase Auth UID (no PII or passwords).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["student", "teacher", "admin", "super_admin"] },
+        "approvalStatus": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "className": { "type": "string", "maxLength": 40 },
+        "homeroomClass": { "type": "string", "maxLength": 40 },
+        "assignedClasses": { "type": "array", "description": "Max 20 class names assigned to teacher" },
+        "subject": { "type": "string", "maxLength": 80 },
+        "emailVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "role", "approvalStatus", "emailVerified", "createdAt", "updatedAt"]
+    },
+    "UserPII": {
+      "title": "UserPII",
+      "description": "Isolated personally identifiable information for a user (email, phone, birthDate).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 25 },
+        "birthDate": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authoritative admin role marker stored in /admins/{uid}.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["admin", "super_admin"] },
+        "email": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "email", "grantedBy", "createdAt"]
+    },
+    "Classroom": {
+      "title": "Classroom",
+      "description": "High school classroom record (grades 10, 11, 12).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "grade": { "type": "string", "enum": ["10", "11", "12"] },
+        "homeroomTeacherName": { "type": "string", "maxLength": 120 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "grade", "academicYear", "createdAt", "updatedAt"]
+    },
+    "SurveySubmission": {
+      "title": "SurveySubmission",
+      "description": "Pre-use and post-use self-learning survey per student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "className": { "type": "string", "maxLength": 40 },
+        "phase": { "type": "string", "enum": ["pre", "post"] },
+        "selfStudyScore": { "type": "number" },
+        "planningScore": { "type": "number" },
+        "independentThinkingScore": { "type": "number" },
+        "aiDependenceScore": { "type": "number" },
+        "factCheckScore": { "type": "number" },
+        "responsibleAiScore": { "type": "number" },
+        "effectivenessScore": { "type": "number" },
+        "mcqSummary": { "type": "string", "maxLength": 1000 },
+        "essayResponse": { "type": "string", "maxLength": 3000 },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "studentName",
+        "className",
+        "phase",
+        "selfStudyScore",
+        "planningScore",
+        "independentThinkingScore",
+        "factCheckScore",
+        "submittedAt"
+      ]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Study Lens planning task for a student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "maxLength": 40 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "goal": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "dueDate": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "status": { "type": "string", "enum": ["pending", "completed", "incomplete"] },
+        "incompleteReason": { "type": "string", "maxLength": 500 },
+        "progressPercent": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "className", "title", "subject", "goal", "dueDate", "status", "progressPercent", "createdAt", "updatedAt"]
+    },
+    "ThinkLog": {
+      "title": "ThinkLog",
+      "description": "Think First log capturing immutable initial student reasoning before AI assistance.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "question": { "type": "string", "minLength": 3, "maxLength": 2000 },
+        "initialThought": { "type": "string", "minLength": 5, "maxLength": 4000 },
+        "proposedSolution": { "type": "string", "minLength": 3, "maxLength": 4000 },
+        "aiComparison": { "type": "string", "maxLength": 5000 },
+        "reflection": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "className", "subject", "question", "initialThought", "proposedSolution", "createdAt", "updatedAt"]
+    },
+    "AiConversation": {
+      "title": "AiConversation",
+      "description": "AI Coach conversation thread header.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "messageCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "className", "subject", "title", "messageCount", "createdAt", "updatedAt"]
+    },
+    "AiMessage": {
+      "title": "AiMessage",
+      "description": "Message inside an AI Coach conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 12000 },
+        "thinkingMode": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "content", "createdAt"]
+    },
+    "VerificationLog": {
+      "title": "VerificationLog",
+      "description": "Verify module fact-checking log comparing AI response against textbooks.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "aiAnswer": { "type": "string", "minLength": 3, "maxLength": 4000 },
+        "claimToVerify": { "type": "string", "minLength": 3, "maxLength": 1500 },
+        "textbookRef": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "referenceSource": { "type": "string", "maxLength": 500 },
+        "accuracyRating": { "type": "string", "enum": ["accurate", "partial", "inaccurate"] },
+        "reasoning": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "className", "subject", "aiAnswer", "claimToVerify", "textbookRef", "accuracyRating", "reasoning", "createdAt", "updatedAt"]
+    },
+    "QuizResult": {
+      "title": "QuizResult",
+      "description": "Self Test assessment record and weak-topic diagnosis.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "className": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "grade": { "type": "string", "enum": ["10", "11", "12"] },
+        "topic": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "totalQuestions": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "scorePercent": { "type": "number" },
+        "weakTopics": { "type": "array", "description": "Max 10 weak sub-topics" },
+        "reviewSuggestions": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentName", "className", "subject", "grade", "topic", "totalQuestions", "correctCount", "scorePercent", "createdAt"]
+    },
+    "TextbookLink": {
+      "title": "TextbookLink",
+      "description": "Admin-managed textbook and learning resource link per grade and subject.",
+      "type": "object",
+      "properties": {
+        "grade": { "type": "string", "enum": ["10", "11", "12"] },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 1000 },
+        "officialUrl": { "type": "string", "maxLength": 500 },
+        "referenceNote": { "type": "string", "maxLength": 1000 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["grade", "subject", "title", "description", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "SupportFeedback": {
+      "title": "SupportFeedback",
+      "description": "User feedback or bug report submitted via Support page.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "roleLabel": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "classOrSubject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "enum": ["feedback", "bug"] },
+        "content": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "attachmentName": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["new", "reviewing", "resolved"] },
+        "adminNote": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "roleLabel", "classOrSubject", "category", "content", "status", "createdAt", "updatedAt"]
+    },
+    "SystemConfig": {
+      "title": "SystemConfig",
+      "description": "Global platform and AI tutor configuration managed by admins.",
+      "type": "object",
+      "properties": {
+        "aiEnabled": { "type": "boolean" },
+        "aiSystemGuidance": { "type": "string", "maxLength": 3000 },
+        "announcementBanner": { "type": "string", "maxLength": 500 },
+        "academicYear": { "type": "string", "maxLength": 20 },
+        "supportEmail": { "type": "string", "maxLength": 180 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["aiEnabled", "aiSystemGuidance", "academicYear", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Academic user profile documents indexed by Auth UID."
+    },
+    "/users/{userId}/private/pii": {
+      "schema": { "$ref": "#/entities/UserPII" },
+      "description": "Isolated PII sub-document readable only by the owner or admins."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authoritative admin role records."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/Classroom" },
+      "description": "School classrooms managed by admins."
+    },
+    "/surveys/{surveyId}": {
+      "schema": { "$ref": "#/entities/SurveySubmission" },
+      "description": "Pre and post learning surveys submitted by students."
+    },
+    "/studyTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "Study Lens tasks created by students."
+    },
+    "/thinkLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ThinkLog" },
+      "description": "Think First reasoning records."
+    },
+    "/aiConversations/{convId}": {
+      "schema": { "$ref": "#/entities/AiConversation" },
+      "description": "AI Coach conversation headers."
+    },
+    "/aiConversations/{convId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/AiMessage" },
+      "description": "AI Coach messages under a conversation."
+    },
+    "/verifications/{verifyId}": {
+      "schema": { "$ref": "#/entities/VerificationLog" },
+      "description": "Verify module fact-checking logs."
+    },
+    "/quizResults/{resultId}": {
+      "schema": { "$ref": "#/entities/QuizResult" },
+      "description": "Self Test assessment results."
+    },
+    "/textbookLinks/{linkId}": {
+      "schema": { "$ref": "#/entities/TextbookLink" },
+      "description": "Admin-managed textbook and study resource links."
+    },
+    "/feedbacks/{feedbackId}": {
+      "schema": { "$ref": "#/entities/SupportFeedback" },
+      "description": "User feedback and bug reports."
+    },
+    "/systemConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SystemConfig" },
+      "description": "Platform and AI configuration documents."
+    }
+  }
+}
